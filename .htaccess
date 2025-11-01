@@ -1,0 +1,11 @@
+# Ativa o motor de reescrita de URLs
+RewriteEngine On
+
+# Se a requisição não for para um arquivo que existe...
+RewriteCond %{REQUEST_FILENAME} !-f
+# E não for para um diretório que existe...
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ...então, redireciona a requisição para index.php,
+# passando a URL original como um parâmetro chamado 'url'.
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
