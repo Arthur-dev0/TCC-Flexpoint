@@ -65,7 +65,7 @@ CREATE TABLE `consultas` (
   KEY `fisioterapeuta_id` (`fisioterapeuta_id`),
   CONSTRAINT `consultas_ibfk_1` FOREIGN KEY (`paciente_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE,
   CONSTRAINT `consultas_ibfk_2` FOREIGN KEY (`fisioterapeuta_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -74,7 +74,7 @@ CREATE TABLE `consultas` (
 
 LOCK TABLES `consultas` WRITE;
 /*!40000 ALTER TABLE `consultas` DISABLE KEYS */;
-INSERT INTO `consultas` VALUES (1,3,1,'2025-07-30 22:32:41','realizada','Sessão 1/3'),(2,3,1,'2025-07-30 22:33:18','realizada','Sessão 2/3'),(3,3,1,'2025-07-30 22:33:43','realizada','Sessão 3/3'),(4,3,1,'2025-07-04 14:00:00','agendada',NULL),(5,3,1,'2025-07-02 14:00:00','agendada',NULL),(6,3,1,'2025-07-10 14:00:00','agendada',NULL),(7,3,1,'2025-07-06 09:00:00','agendada',NULL),(8,3,1,'2025-07-12 14:00:00','agendada',NULL),(9,3,1,'2025-07-31 10:00:00','agendada',NULL),(10,3,1,'2025-07-31 15:00:00','agendada',NULL),(11,3,1,'2025-08-06 14:00:00','agendada',NULL),(12,5,1,'2025-09-14 12:52:30','realizada','');
+INSERT INTO `consultas` VALUES (1,3,1,'2025-07-30 22:32:41','realizada','Sessão 1/3'),(2,3,1,'2025-07-30 22:33:18','realizada','Sessão 2/3'),(3,3,1,'2025-07-30 22:33:43','realizada','Sessão 3/3'),(4,3,1,'2025-07-04 14:00:00','agendada',NULL),(5,3,1,'2025-07-02 14:00:00','agendada',NULL),(6,3,1,'2025-07-10 14:00:00','agendada',NULL),(7,3,1,'2025-07-06 09:00:00','agendada',NULL),(8,3,1,'2025-07-12 14:00:00','agendada',NULL),(9,3,1,'2025-07-31 10:00:00','agendada',NULL),(10,3,1,'2025-07-31 15:00:00','agendada',NULL),(11,3,1,'2025-08-06 14:00:00','agendada',NULL),(12,5,1,'2025-09-14 12:52:30','realizada',''),(13,5,1,'2025-10-23 12:00:00','agendada',NULL),(16,3,1,'2025-10-21 00:03:51','realizada','21321'),(17,6,1,'2025-10-21 00:04:44','realizada',''),(18,4,1,'2025-10-21 00:05:33','realizada','');
 /*!40000 ALTER TABLE `consultas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -128,7 +128,7 @@ CREATE TABLE `disponibilidade` (
   PRIMARY KEY (`id`),
   KEY `fisioterapeuta_id` (`fisioterapeuta_id`),
   CONSTRAINT `disponibilidade_ibfk_1` FOREIGN KEY (`fisioterapeuta_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -137,7 +137,7 @@ CREATE TABLE `disponibilidade` (
 
 LOCK TABLES `disponibilidade` WRITE;
 /*!40000 ALTER TABLE `disponibilidade` DISABLE KEYS */;
-INSERT INTO `disponibilidade` VALUES (28,1,1,'09:00:00','18:00:00'),(29,1,2,'09:00:00','18:00:00'),(30,1,3,'09:00:00','18:00:00'),(31,1,4,'09:00:00','18:00:00'),(32,1,5,'09:00:00','18:00:00');
+INSERT INTO `disponibilidade` VALUES (43,1,1,'09:00:00','18:00:00'),(44,1,2,'09:00:00','18:00:00'),(45,1,3,'09:00:00','18:00:00'),(46,1,4,'09:00:00','18:00:00'),(47,1,5,'09:00:00','18:00:00');
 /*!40000 ALTER TABLE `disponibilidade` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -157,7 +157,7 @@ CREATE TABLE `fisioterapeuta_paciente_vinculo` (
   KEY `paciente_id` (`paciente_id`),
   CONSTRAINT `fisioterapeuta_paciente_vinculo_ibfk_1` FOREIGN KEY (`fisioterapeuta_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fisioterapeuta_paciente_vinculo_ibfk_2` FOREIGN KEY (`paciente_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -166,7 +166,7 @@ CREATE TABLE `fisioterapeuta_paciente_vinculo` (
 
 LOCK TABLES `fisioterapeuta_paciente_vinculo` WRITE;
 /*!40000 ALTER TABLE `fisioterapeuta_paciente_vinculo` DISABLE KEYS */;
-INSERT INTO `fisioterapeuta_paciente_vinculo` VALUES (1,1,3),(2,1,4),(3,1,5);
+INSERT INTO `fisioterapeuta_paciente_vinculo` VALUES (1,1,3),(2,1,4),(3,1,5),(4,1,6);
 /*!40000 ALTER TABLE `fisioterapeuta_paciente_vinculo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -187,7 +187,7 @@ CREATE TABLE `medicoes_adm` (
   PRIMARY KEY (`id`),
   KEY `consulta_id` (`consulta_id`),
   CONSTRAINT `medicoes_adm_ibfk_1` FOREIGN KEY (`consulta_id`) REFERENCES `consultas` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -196,7 +196,7 @@ CREATE TABLE `medicoes_adm` (
 
 LOCK TABLES `medicoes_adm` WRITE;
 /*!40000 ALTER TABLE `medicoes_adm` DISABLE KEYS */;
-INSERT INTO `medicoes_adm` VALUES (1,1,'cotovelo',120.00,80.00,'2025-07-31 01:32:41'),(2,2,'cotovelo',132.00,90.00,'2025-07-31 01:33:18'),(3,3,'cotovelo',145.00,90.00,'2025-07-31 01:33:43'),(4,11,'cotovelo',150.00,30.00,'2025-08-06 02:00:38'),(5,11,'cotovelo',138.00,76.50,'2025-08-06 03:09:33'),(6,11,'cotovelo',150.00,114.00,'2025-08-06 03:09:38'),(7,11,'cotovelo',123.00,145.00,'2025-08-06 03:14:27'),(8,12,'cotovelo',103.50,90.00,'2025-09-14 15:52:30'),(9,12,'cotovelo',88.50,72.00,'2025-09-14 15:52:36'),(10,12,'cotovelo',111.00,84.00,'2025-09-14 15:52:48');
+INSERT INTO `medicoes_adm` VALUES (1,1,'cotovelo',120.00,80.00,'2025-07-31 01:32:41'),(2,2,'cotovelo',132.00,90.00,'2025-07-31 01:33:18'),(3,3,'cotovelo',145.00,90.00,'2025-07-31 01:33:43'),(4,11,'cotovelo',150.00,30.00,'2025-08-06 02:00:38'),(5,11,'cotovelo',138.00,76.50,'2025-08-06 03:09:33'),(6,11,'cotovelo',150.00,114.00,'2025-08-06 03:09:38'),(7,11,'cotovelo',123.00,145.00,'2025-08-06 03:14:27'),(8,12,'cotovelo',103.50,90.00,'2025-09-14 15:52:30'),(9,12,'cotovelo',88.50,72.00,'2025-09-14 15:52:36'),(10,12,'cotovelo',111.00,84.00,'2025-09-14 15:52:48'),(11,16,'cotovelo',180.00,90.00,'2025-10-21 03:03:51'),(12,16,'cotovelo',160.00,90.00,'2025-10-21 03:04:02'),(13,16,'cotovelo',180.00,120.00,'2025-10-21 03:04:18'),(14,17,'joelho',189.00,110.00,'2025-10-21 03:04:44'),(15,17,'joelho',169.00,128.00,'2025-10-21 03:04:53'),(16,17,'cotovelo',180.00,90.00,'2025-10-21 03:05:05'),(17,18,'cotovelo',190.00,111.00,'2025-10-21 03:05:33'),(18,18,'cotovelo',180.00,110.00,'2025-10-21 03:07:22');
 /*!40000 ALTER TABLE `medicoes_adm` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -219,7 +219,7 @@ CREATE TABLE `mensagens_chat` (
   KEY `destinatario_id` (`destinatario_id`),
   CONSTRAINT `mensagens_chat_ibfk_1` FOREIGN KEY (`remetente_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE,
   CONSTRAINT `mensagens_chat_ibfk_2` FOREIGN KEY (`destinatario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -228,7 +228,7 @@ CREATE TABLE `mensagens_chat` (
 
 LOCK TABLES `mensagens_chat` WRITE;
 /*!40000 ALTER TABLE `mensagens_chat` DISABLE KEYS */;
-INSERT INTO `mensagens_chat` VALUES (1,1,3,'Olá Arthur','2025-07-31 02:50:45','lida'),(2,3,1,'Olá Doutor, como vai?','2025-07-31 02:51:37','lida'),(3,3,1,'oi','2025-08-06 01:15:52','lida'),(4,3,1,'a','2025-08-06 01:25:03','lida'),(5,5,1,'Oi doutor','2025-09-14 15:56:50','nao_lida');
+INSERT INTO `mensagens_chat` VALUES (1,1,3,'Olá Arthur','2025-07-31 02:50:45','lida'),(2,3,1,'Olá Doutor, como vai?','2025-07-31 02:51:37','lida'),(3,3,1,'oi','2025-08-06 01:15:52','lida'),(4,3,1,'a','2025-08-06 01:25:03','lida'),(5,5,1,'Oi doutor','2025-09-14 15:56:50','lida'),(6,1,3,'Teste pra ver se funciona essa bosta aqui','2025-10-07 11:26:19','lida'),(7,1,3,'ola','2025-10-21 02:08:02','lida'),(8,1,6,'ola carlos cabresto','2025-10-21 02:13:28','nao_lida'),(9,1,3,'testando aqui','2025-11-01 15:47:01','lida');
 /*!40000 ALTER TABLE `mensagens_chat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -279,7 +279,7 @@ CREATE TABLE `usuarios` (
   `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -288,9 +288,17 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'jose.fisio@flexpoint.com','$2y$10$TCiGZIFPlyIP3DHof.7P8eSpzGjiHOwJPdnxrMzr9z2AV2XPSCSfi','Dr. José Almeida','fisioterapeuta','2025-07-31 00:39:34'),(2,'ana.silva@email.com','$2y$10$sCSDxoSbYHAKh3RgbQipWeuBudkt9TavHMNzf4eyIAcPZf6ka5bIe','Ana Silva','paciente','2025-07-31 00:39:34'),(3,'ateniobravo@gmail.com','$2y$10$xCys4oOAlMauVN4Tf.OLwuTJ4bhehTH9cNRnOvz4aRFe.UyNWWHru','Arthur Medeiros dos Santos','paciente','2025-07-31 01:05:09'),(4,'teste@gmail.com','$2y$10$SFDaVt74Odr3Esr4wY5RMOfFKAts/9w6EtgysYH4VUZ/f7ezvhNB.','usernovo','paciente','2025-08-06 00:21:43'),(5,'testenovo@gmail.com','$2y$10$gNJkTsipo.h.3udaIJZCUe7yeJPdiBuEAv3pZF6uhsSlcK5LZnLiG','testenovo','paciente','2025-09-14 15:36:49');
+INSERT INTO `usuarios` VALUES (1,'jose.fisio@flexpoint.com','$2a$10$1Cwn/oG3KRY9aiezSg04Iu.k1KOD103L88W/sLICNkVNYqFJzMgcO','Dr. José Almeida','fisioterapeuta','2025-07-31 00:39:34'),(2,'ana.silva@email.com','$2y$10$sCSDxoSbYHAKh3RgbQipWeuBudkt9TavHMNzf4eyIAcPZf6ka5bIe','Ana Silva','paciente','2025-07-31 00:39:34'),(3,'ateniobravo@gmail.com','$2y$10$xCys4oOAlMauVN4Tf.OLwuTJ4bhehTH9cNRnOvz4aRFe.UyNWWHru','Arthur Medeiros dos Santos','paciente','2025-07-31 01:05:09'),(4,'teste@gmail.com','$2y$10$SFDaVt74Odr3Esr4wY5RMOfFKAts/9w6EtgysYH4VUZ/f7ezvhNB.','usernovo','paciente','2025-08-06 00:21:43'),(5,'testenovo@gmail.com','$2y$10$gNJkTsipo.h.3udaIJZCUe7yeJPdiBuEAv3pZF6uhsSlcK5LZnLiG','testenovo','paciente','2025-09-14 15:36:49'),(6,'carloscabresto@gmail.com','$2y$10$CKE4fMIsoTVAh4m45YjrfugovFZATNE75NzuPepG8rukcsd4i7I0y','Carlos Cabresto','paciente','2025-10-07 11:28:42');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping events for database 'flexpoint_2025'
+--
+
+--
+-- Dumping routines for database 'flexpoint_2025'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -301,4 +309,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-02  0:13:59
+-- Dump completed on 2025-11-01 13:06:32
